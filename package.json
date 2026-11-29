@@ -37,15 +37,15 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "validate": "yarn typecheck",
     "test": "vitest run",
-    "pretest": "yarn workspace @local-hosting/composer build && yarn workspace @local-hosting/frames build && yarn build",
+    "pretest": "yarn --cwd ../composer build && yarn --cwd ../airframe build && yarn build",
     "ci": "yarn validate && yarn build && yarn test",
     "test:watch": "vitest",
     "start": "node --import tsx src/api/start-server.ts",
     "spool": "node --import tsx src/cli/main.ts"
   },
   "dependencies": {
-    "@local-hosting/composer": "workspace:*",
-    "@local-hosting/frames": "workspace:*",
+    "@local-hosting/airframe": "portal:../airframe",
+    "@local-hosting/composer": "portal:../composer",
     "deasync": "^0.1.32",
     "rocksdb": "^5.2.1"
   },

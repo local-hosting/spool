@@ -231,20 +231,14 @@ __metadata:
   languageName: node
   linkType: soft
 
-"@local-hosting/airlink@portal:../airlink::locator=%40local-hosting%2Fspool%40workspace%3A.":
-  version: 0.0.0-use.local
-  resolution: "@local-hosting/airlink@portal:../airlink::locator=%40local-hosting%2Fspool%40workspace%3A."
-  languageName: node
-  linkType: soft
-
 "@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fspool%40workspace%3A.":
   version: 0.0.0-use.local
   resolution: "@local-hosting/composer@portal:../composer::locator=%40local-hosting%2Fspool%40workspace%3A."
   dependencies:
-    "@local-hosting/airframe": "portal:../airframe"
-    "@local-hosting/airlink": "portal:../airlink"
     js-yaml: "npm:^4.1.0"
     yaml: "npm:^2.7.0"
+  peerDependencies:
+    "@local-hosting/airframe": "*"
   languageName: node
   linkType: soft
 
@@ -253,7 +247,6 @@ __metadata:
   resolution: "@local-hosting/spool@workspace:."
   dependencies:
     "@local-hosting/airframe": "portal:../airframe"
-    "@local-hosting/airlink": "portal:../airlink"
     "@local-hosting/composer": "portal:../composer"
     "@types/deasync": "npm:^0.1.5"
     "@types/node": "npm:^22.13.10"
