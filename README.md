@@ -6,10 +6,10 @@ Edge **spool** for mesh traffic: one facility for **ingress** (inbound frames) a
 
 ```text
 enqueueText / appendOneEgress  →  egress queue  →  removeOneEgress  →  radio
-radio / peer                   →  appendOneIngress  →  processIngress  →  expand (compose/frames)
+radio / peer                   →  appendOneIngress  →  processIngress  →  expand (composer/airframe)
 ```
 
-- **Prepare:** `@local-hosting/composer/thin` + `@local-hosting/frames/link` (`thinPrepare`).
+- **Prepare:** `@local-hosting/composer/thin` + `@local-hosting/airframe/link` (`thinPrepare`).
 - **Receive:** `decodePackedBytes` + `expandWithStore`.
 - **Persist:** pluggable **`SpoolStore`** — `jsonl` (default), `sqlite` (`spool.db`), `rocksdb` (`data/rocksdb/`), or `memory` (ephemeral/tests). CRUD: `appendOne*` / `removeOne*` / `removeMany*` / `removeAll*` / `getOne` / `getMany` / `getAll`, plus Feathers-shaped **`find*`** with `$limit` / `$skip` on ingress, egress, and processed events.
 
@@ -49,11 +49,11 @@ const events = spool.processIngress()
 ## CLI
 
 ```bash
-yarn workspace @local-hosting/spool spool status
-yarn workspace @local-hosting/spool spool egress send --text "We need milk" --lang en
-yarn workspace @local-hosting/spool spool egress pop
-yarn workspace @local-hosting/spool spool ingress append --message '<wire-json>'
-yarn workspace @local-hosting/spool spool ingress process --max 32
+yarn spool status
+yarn spool egress send --text "We need milk" --lang en
+yarn spool egress pop
+yarn spool ingress append --message '<wire-json>'
+yarn spool ingress process --max 32
 ```
 
 ## HTTP (optional)
@@ -77,8 +77,8 @@ Embed on Express/Feathers: import `handleSpoolRoutes` and a shared `Spool`. Use 
 Env: `SPOOL_HTTP_PATH_PREFIX`, `SPOOL_HTTP_MOUNT_PREFIX`, or per-route `SPOOL_HTTP_OUTBOX`, etc. (`resolveSpoolHttpRouteOptions` / `loadSpoolHttpRouteOptionsFromEnv`).
 
 ```bash
-SPOOL_DATA_DIR=./data yarn workspace @local-hosting/spool start
-# or: yarn workspace @local-hosting/spool spool serve
+SPOOL_DATA_DIR=./data yarn start
+# or: yarn spool serve
 ```
 
 Env: `SPOOL_DATA_DIR`, `SPOOL_STORAGE` (`jsonl` | `sqlite` | `rocksdb` | `memory`), `SPOOL_PORT` (8093), `SPOOL_BIND_HOST`, `SPOOL_API_KEY`, `SPOOL_DEFAULT_BEARER` (default `lora`; override per send with `bluetooth`, etc.).
@@ -93,8 +93,7 @@ Env: `SPOOL_DATA_DIR`, `SPOOL_STORAGE` (`jsonl` | `sqlite` | `rocksdb` | `memory
 ## Commands
 
 ```bash
-yarn workspace @local-hosting/spool ci
+yarn ci
 ```
 
-Depends on `@local-hosting/composer`, `@local-hosting/frames` (workspace).
-`main` is PR-only; see [branch-protection](https://github.com/local-hosting/workspace/blob/main/docs/branch-protection.md).
+Depends on **`@local-hosting/composer`** and **`@local-hosting/airframe`** (sibling checkouts or GitHub Packages). `main` is PR-only (see [`.github/workflows/guard-main.yml`](.github/workflows/guard-main.yml)).
