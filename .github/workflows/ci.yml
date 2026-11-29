@@ -36,24 +36,19 @@ jobs:
           path: ws/frames
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/compose
+          repository: local-hosting/composer
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/compose
+          path: ws/composer
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/local-ai
+          repository: local-hosting/ai-local
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/local-ai
+          path: ws/ai-local
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/stack-runtime
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
           path: ws/stack-runtime
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/vocab
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/vocab
       - uses: actions/checkout@v4
         with:
           path: ws/spool

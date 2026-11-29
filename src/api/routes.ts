@@ -1,5 +1,5 @@
 import type http from 'node:http'
-import type { SupportedLanguage } from '@local-hosting/compose'
+import type { SupportedLanguage } from '@local-hosting/composer'
 import type { Spool } from '../spool.js'
 import type { SpoolServiceConfig } from '../config.js'
 import type { MeshEnvelopeV1 } from '../types/envelope.js'

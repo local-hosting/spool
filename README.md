@@ -9,7 +9,7 @@ enqueueText / appendOneEgress  →  egress queue  →  removeOneEgress  →  rad
 radio / peer                   →  appendOneIngress  →  processIngress  →  expand (compose/frames)
 ```
 
-- **Prepare:** `@local-hosting/compose/thin` + `@local-hosting/frames/link` (`thinPrepare`).
+- **Prepare:** `@local-hosting/composer/thin` + `@local-hosting/frames/link` (`thinPrepare`).
 - **Receive:** `decodePackedBytes` + `expandWithStore`.
 - **Persist:** pluggable **`SpoolStore`** — `jsonl` (default), `sqlite` (`spool.db`), `rocksdb` (`data/rocksdb/`), or `memory` (ephemeral/tests). CRUD: `appendOne*` / `removeOne*` / `removeMany*` / `removeAll*` / `getOne` / `getMany` / `getAll`, plus Feathers-shaped **`find*`** with `$limit` / `$skip` on ingress, egress, and processed events.
 
@@ -96,5 +96,5 @@ Env: `SPOOL_DATA_DIR`, `SPOOL_STORAGE` (`jsonl` | `sqlite` | `rocksdb` | `memory
 yarn workspace @local-hosting/spool ci
 ```
 
-Depends on `@local-hosting/compose`, `@local-hosting/frames`, `@local-hosting/vocab` (workspace).
+Depends on `@local-hosting/composer`, `@local-hosting/frames` (workspace).
 `main` is PR-only; see [branch-protection](https://github.com/local-hosting/workspace/blob/main/docs/branch-protection.md).

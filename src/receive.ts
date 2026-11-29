@@ -1,6 +1,6 @@
 import { decodePackedBytes, expandWithStore } from '@local-hosting/frames'
-import { vocabularyToVocabStore } from '@local-hosting/compose'
-import { compilePack, type PackId } from '@local-hosting/vocab'
+import { vocabularyToVocabStore } from '@local-hosting/composer'
+import { compilePack, type PackId } from '@local-hosting/composer'
 import type { VocabStore } from '@local-hosting/frames'
 import type { MeshEnvelopeV1 } from './types/envelope.js'
 import type { ProcessedEvent } from './types/events.js'

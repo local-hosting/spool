@@ -1,8 +1,8 @@
-import { thinPrepare, type ThinPrepareInput } from '@local-hosting/compose/thin'
-import type { SupportedLanguage } from '@local-hosting/compose'
-import { compilePack, type PackId } from '@local-hosting/vocab'
-import { vocabularyTip } from '@local-hosting/compose'
-import type { IntentBodyIds } from '@local-hosting/compose'
+import { thinPrepare, type ThinPrepareInput } from '@local-hosting/composer/thin'
+import type { SupportedLanguage } from '@local-hosting/composer'
+import { compilePack, type PackId } from '@local-hosting/composer'
+import { vocabularyTip } from '@local-hosting/composer'
+import type { IntentBodyIds } from '@local-hosting/composer'
 import type { MeshEnvelopeV1 } from './types/envelope.js'
 
 export type PrepareTextInput = {
