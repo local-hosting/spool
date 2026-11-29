@@ -1,4 +1,4 @@
-# Toolchain aligned with local-hosting/workspace tooling/toolchain.json
+# Self-contained CI — portal siblings under stack/
 name: ci
 on:
   push:
@@ -14,6 +14,7 @@ env:
   TOOLCHAIN_YARN: "4.18.1"
   YARN_NPM_AUTH_TOKEN: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
   YARN_ENABLE_SCRIPTS: "false"
+  SPOOL_TEST_SKIP_ROCKSDB: "1"
 
 jobs:
   verify:
@@ -21,62 +22,55 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/workspace
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws
+          path: stack/spool
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/comms
+          repository: local-hosting/composer
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/comms
+          ref: main
+          path: stack/composer
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/frames
+          repository: local-hosting/airlink
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/frames
+          ref: main
+          path: stack/airlink
       - uses: actions/checkout@v4
         with:
-          repository: local-hosting/compose
+          repository: local-hosting/airframe
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/compose
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/local-ai
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/local-ai
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/spatial-ai
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/spatial-ai
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/vocab
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/vocab
-      - uses: actions/checkout@v4
-        with:
-          path: ws/spool
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/geokit
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/geokit
-      - uses: actions/checkout@v4
-        with:
-          repository: local-hosting/geotypes
-          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          path: ws/geotypes
+          ref: main
+          path: stack/airframe
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - name: Enable Yarn
         run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - working-directory: ws
+      - name: Build airlink
+        working-directory: stack/airlink
         run: yarn install --immutable
-      - working-directory: ws
-        run: yarn bootstrap:stack
-      - working-directory: ws
+      - name: Build airlink dist
+        working-directory: stack/airlink
         env:
-          SPOOL_TEST_SKIP_ROCKSDB: "1"
-        run: yarn workspace @local-hosting/spool ci
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - name: Install airframe
+        working-directory: stack/airframe
+        run: yarn install --immutable
+      - name: Build airframe dist
+        working-directory: stack/airframe
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - name: Install composer
+        working-directory: stack/composer
+        run: yarn install --immutable
+      - name: Build composer
+        working-directory: stack/composer
+        env:
+          YARN_ENABLE_SCRIPTS: "true"
+        run: yarn build
+      - working-directory: stack/spool
+        run: yarn install --immutable
+      - working-directory: stack/spool
+        run: yarn ci

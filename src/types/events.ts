@@ -1,5 +1,5 @@
-import type { CompactFrame } from '@local-hosting/frames'
-import type { ExpandWithStoreResult } from '@local-hosting/frames'
+import type { CompactFrame } from '@local-hosting/airframe'
+import type { ExpandWithStoreResult } from '@local-hosting/airframe'
 import type { MeshEnvelopeV1 } from './envelope.js'
 
 export type ProcessedFrameEvent = {
