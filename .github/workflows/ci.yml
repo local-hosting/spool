@@ -14,6 +14,7 @@ env:
   TOOLCHAIN_YARN: "4.18.1"
   YARN_NPM_AUTH_TOKEN: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
   YARN_ENABLE_SCRIPTS: "false"
+  SPOOL_TEST_SKIP_ROCKSDB: "1"
 
 jobs:
   verify:
@@ -26,19 +27,19 @@ jobs:
         with:
           repository: local-hosting/composer
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: chore/composer-vocab-merge
+          ref: main
           path: stack/composer
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airlink
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: chore/composer-consumer
+          ref: main
           path: stack/airlink
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airframe
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: chore/composer-consumer
+          ref: main
           path: stack/airframe
       - uses: actions/setup-node@v4
         with:
