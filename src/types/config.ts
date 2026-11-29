@@ -1,4 +1,4 @@
-import type { PackId } from '@local-hosting/vocab'
+import type { PackId } from '@local-hosting/composer'
 import type { MeshEnvelopeV1 } from './envelope.js'
 import type { SpoolStorageKind, SpoolStore } from '../store/types.js'
 

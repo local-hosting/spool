@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { createSpool, loadSpoolConfig } from '../config.js'
 import { envelopeToWireMessage, parseWireMessage } from '../api/envelope-wire.js'
-import type { SupportedLanguage } from '@local-hosting/compose'
+import type { SupportedLanguage } from '@local-hosting/composer'
 import { startSpoolServer } from '../api/server.js'
 
 function usage(): never {

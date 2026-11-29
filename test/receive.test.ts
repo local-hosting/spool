@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { compilePack } from '@local-hosting/vocab'
-import { vocabularyTip } from '@local-hosting/compose'
+import { compilePack } from '@local-hosting/composer'
+import { vocabularyTip } from '@local-hosting/composer'
 import { prepareEnvelopeFromText } from '../src/prepare.js'
 import { createReceiveContext, receiveEnvelope, registerPackForTip } from '../src/receive.js'
 

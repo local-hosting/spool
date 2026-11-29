@@ -17,7 +17,12 @@ describe('spool CLI', () => {
     const cli = join(packageRoot, 'dist/cli/main.js')
     const res = spawnSync(process.execPath, [cli, ...args], {
       cwd: packageRoot,
-      env: { ...process.env, SPOOL_DATA_DIR: dataDir, SPOOL_PEER: 'cli-peer' },
+      env: {
+        ...process.env,
+        NODE_OPTIONS: '--preserve-symlinks',
+        SPOOL_DATA_DIR: dataDir,
+        SPOOL_PEER: 'cli-peer',
+      },
       encoding: 'utf8',
     })
     return { status: res.status, stdout: res.stdout, stderr: res.stderr }

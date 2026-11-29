@@ -1,5 +1,5 @@
 import path from 'node:path'
-import type { PackId } from '@local-hosting/vocab'
+import type { PackId } from '@local-hosting/composer'
 import {
   applySpoolHttpRouteOptions,
   loadSpoolHttpRouteOptionsFromEnv,
