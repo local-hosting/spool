@@ -2,7 +2,7 @@
 name: ci
 on:
   push:
-    branches: [main, dev]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -26,19 +26,19 @@ jobs:
         with:
           repository: local-hosting/airlink
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: dev
+          ref: main
           path: stack/airlink
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airframe
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: dev
+          ref: main
           path: stack/airframe
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/composer
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN }}
-          ref: dev
+          ref: main
           path: stack/composer
       - uses: actions/setup-node@v4
         with:

@@ -2,7 +2,7 @@
   "name": "@local-hosting/spool",
   "packageManager": "yarn@4.18.1",
   "version": "0.1.0",
-  "description": "Edge spool: ingress/egress frame queues (WAL) with compose/frames prepare and decode.",
+  "description": "Edge spool: ingress/egress frame queues (WAL) with composer/airframe prepare and decode.",
   "type": "module",
   "license": "MPL-2.0",
   "repository": {
@@ -35,10 +35,11 @@
     "build": "tsc -p tsconfig.build.json && cp src/store/sync-wait.cjs dist/store/sync-wait.cjs",
     "clean": "rm -rf dist",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "verify:toolchain": "node scripts/verify-toolchain.mjs",
     "validate": "yarn typecheck",
     "test": "vitest run",
     "pretest": "yarn --cwd ../composer build && yarn --cwd ../airframe build && yarn build",
-    "ci": "yarn validate && yarn build && yarn test",
+    "ci": "yarn verify:toolchain && yarn validate && yarn build && yarn test",
     "test:watch": "vitest",
     "start": "node --import tsx src/api/start-server.ts",
     "spool": "node --import tsx src/cli/main.ts"
