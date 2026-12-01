@@ -20,17 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: spool
+          path: local-hosting/spool
       - uses: actions/checkout@v4
         with:
           repository: local-hosting/airframe
-          path: airframe
+          path: local-hosting/airframe
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - uses: westlane/foothold/.github/actions/install@0c72689f0e0fe539945313bb986140253d701297
+      - uses: westlane/foothold/.github/actions/install@6658fcfa618e28bf5877f60e9fec1b1735686efc
         with:
-          working-directory: spool
+          working-directory: local-hosting/spool
       - run: yarn ci
-        working-directory: spool
+        working-directory: local-hosting/spool
