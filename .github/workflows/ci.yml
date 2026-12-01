@@ -37,6 +37,17 @@ jobs:
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
+      - name: Skip rocksdb native build
+        working-directory: local-hosting/spool
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs'
+          const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+          const meta = pkg.dependenciesMeta ?? {}
+          meta.rocksdb = { ...(meta.rocksdb ?? {}), built: false }
+          pkg.dependenciesMeta = meta
+          writeFileSync('package.json', `${JSON.stringify(pkg, null, 2)}\n`)
+          EOF
       - uses: westlane/foothold/.github/actions/install@cdfa251e699fac91f11d1454f66bec4ddbd556b8
         with:
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
