@@ -96,4 +96,4 @@ Env: `SPOOL_DATA_DIR`, `SPOOL_STORAGE` (`jsonl` | `sqlite` | `rocksdb` | `memory
 yarn ci
 ```
 
-Depends on **`@local-hosting/composer`** and **`@local-hosting/airframe`** (sibling checkouts or GitHub Packages). `main` is PR-only (see [`.github/workflows/guard-main.yml`](.github/workflows/guard-main.yml)).
+Depends on **`@local-hosting/composer`** and **`@local-hosting/airframe`** (install via foothold / registry). `main` is PR-only (see [`.github/workflows/guard-main.yml`](.github/workflows/guard-main.yml)).
