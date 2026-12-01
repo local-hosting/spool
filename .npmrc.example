@@ -1,3 +1,0 @@
-# GitHub Packages for @local-hosting/* (copy to .npmrc or use YARN_NPM_AUTH_TOKEN in .yarnrc.yml)
-@local-hosting:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NPM_TOKEN}

@@ -42,11 +42,12 @@
     "ci": "yarn verify:toolchain && yarn validate && yarn build && yarn test",
     "test:watch": "vitest",
     "start": "node --import tsx src/api/start-server.ts",
-    "spool": "node --import tsx src/cli/main.ts"
+    "spool": "node --import tsx src/cli/main.ts",
+    "postinstall": "foothold consumer-install"
   },
   "dependencies": {
-    "@local-hosting/airframe": "portal:../airframe",
-    "@local-hosting/composer": "portal:../composer",
+    "@local-hosting/airframe": "^0.1.0",
+    "@local-hosting/composer": "^1.0.1",
     "deasync": "^0.1.32",
     "rocksdb": "^5.2.1"
   },
@@ -56,7 +57,8 @@
     "tsx": "^4.19.3",
     "typescript": "^5.8.3",
     "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "foothold": ">=0.0.4"
   },
   "engines": {
     "node": ">=26.0.0"
