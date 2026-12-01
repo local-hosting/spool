@@ -12,15 +12,25 @@ env:
   TOOLCHAIN_NODE: "26"
   TOOLCHAIN_YARN: "4.18.1"
   SPOOL_TEST_SKIP_ROCKSDB: "1"
+  YARN_ENABLE_HARDENED_MODE: "false"
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: spool
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/airframe
+          path: airframe
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - uses: westlane/foothold/.github/actions/install@5f9da13641ba055777077c6bf31327b4e04e424b
+      - uses: westlane/foothold/.github/actions/install@39aa8fd96c04832f395d669f08c8538465146ec1
+        with:
+          working-directory: spool
       - run: yarn ci
+        working-directory: spool
