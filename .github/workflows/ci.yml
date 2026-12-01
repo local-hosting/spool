@@ -25,13 +25,39 @@ jobs:
         with:
           repository: local-hosting/airframe
           path: local-hosting/airframe
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/airlink
+          path: local-hosting/airlink
+      - uses: actions/checkout@v4
+        with:
+          repository: local-hosting/composer
+          path: local-hosting/composer
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - uses: westlane/foothold/.github/actions/install@42e0c0066905776ec0b7c174f4987ffa0d7be872
+      - uses: westlane/foothold/.github/actions/install@cdfa251e699fac91f11d1454f66bec4ddbd556b8
         with:
           token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
           working-directory: local-hosting/spool
+      - uses: westlane/foothold/.github/actions/install@cdfa251e699fac91f11d1454f66bec4ddbd556b8
+        with:
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
+          working-directory: local-hosting/airlink
+      - uses: westlane/foothold/.github/actions/install@cdfa251e699fac91f11d1454f66bec4ddbd556b8
+        with:
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
+          working-directory: local-hosting/airframe
+      - uses: westlane/foothold/.github/actions/install@cdfa251e699fac91f11d1454f66bec4ddbd556b8
+        with:
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
+          working-directory: local-hosting/composer
+      - name: Build portal siblings
+        run: |
+          set -euo pipefail
+          yarn --cwd local-hosting/airlink build
+          yarn --cwd local-hosting/airframe build
+          yarn --cwd local-hosting/composer build
       - run: yarn ci
         working-directory: local-hosting/spool
