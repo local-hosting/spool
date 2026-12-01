@@ -12,4 +12,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: westlane/foothold/.github/actions/scan@6658fcfa618e28bf5877f60e9fec1b1735686efc
+      - uses: westlane/foothold/.github/actions/scan@ed01997abb10b60234504cb8c31937bd27fa1cbc
