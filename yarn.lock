@@ -251,6 +251,7 @@ __metadata:
     "@types/deasync": "npm:^0.1.5"
     "@types/node": "npm:^22.13.10"
     deasync: "npm:^0.1.32"
+    foothold: "npm:0.0.5"
     rocksdb: "npm:^5.2.1"
     tsx: "npm:^4.19.3"
     typescript: "npm:^5.8.3"
@@ -697,6 +698,25 @@ __metadata:
   version: 1.0.0
   resolution: "file-uri-to-path@npm:1.0.0"
   checksum: 10c0/3b545e3a341d322d368e880e1c204ef55f1d45cdea65f7efc6c6ce9e0c4d22d802d5629320eb779d006fe59624ac17b0e848d83cc5af7cd101f206cb704f5519
+  languageName: node
+  linkType: hard
+
+"foothold@npm:0.0.5":
+  version: 0.0.5
+  resolution: "foothold@npm:0.0.5"
+  dependencies:
+    yaml: "npm:^2.9.0"
+  peerDependencies:
+    "@westlane/vite-resolver": ">=0.1.6"
+    vite: ">=5.0.0"
+  peerDependenciesMeta:
+    "@westlane/vite-resolver":
+      optional: true
+    vite:
+      optional: true
+  bin:
+    foothold: dist/cli.js
+  checksum: 10c0/a6c8df0be9a8e42793ce0bab55dfb935e95c6db3d189bfcf7d87a952286965f5d40b91b41a33b13ad646dccadc15ee9dc13ce9913192f0654c915246a2ed84a8
   languageName: node
   linkType: hard
 
@@ -1369,7 +1389,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yaml@npm:^2.7.0":
+"yaml@npm:^2.7.0, yaml@npm:^2.9.0":
   version: 2.9.1
   resolution: "yaml@npm:2.9.1"
   bin:
