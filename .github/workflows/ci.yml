@@ -22,5 +22,5 @@ jobs:
         with:
           node-version: ${{ env.TOOLCHAIN_NODE }}
       - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
-      - uses: westlane/foothold/.github/actions/install@0174854
+      - uses: westlane/foothold/.github/actions/install@6247017eda795be1744a6073f7ec05b863226b79
       - run: yarn ci
