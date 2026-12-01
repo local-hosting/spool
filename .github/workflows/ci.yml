@@ -31,6 +31,7 @@ jobs:
       - run: corepack enable && corepack prepare yarn@${{ env.TOOLCHAIN_YARN }} --activate
       - uses: westlane/foothold/.github/actions/install@42e0c0066905776ec0b7c174f4987ffa0d7be872
         with:
+          token: ${{ secrets.LOCAL_HOSTING_REPO_TOKEN || github.token }}
           working-directory: local-hosting/spool
       - run: yarn ci
         working-directory: local-hosting/spool
